@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    container_name: em_backend
+    networks:
+      - em_net
+    restart: unless-stopped
+
+  nginx:
+    build: ./nginx
+    container_name: em_nginx
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - em_net
+    restart: unless-stopped
+
+networks:
+  em_net:
+    driver: bridge
