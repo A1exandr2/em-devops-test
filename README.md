@@ -25,20 +25,22 @@
 
 ```bash
 docker compose up -d --build
+```
 
 ## Как проверить
 После старта контейнеров (убедитесь, что статус изменился на healthy через docker ps), выполните:
 
 ```bash
 curl http://localhost
-
+```
 
 Ожидаемый ответ:
 ```bash
 Hello from Effective Mobile!
-
+```
 ## Остановка сервисов
 Также выполнить команды в корне репозитория
 
 ```bash
 docker compose down
+```
